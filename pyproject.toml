@@ -1,0 +1,42 @@
+[project]
+name = "interacton-models"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "vdm-17", email = "vasiliydolgih17m@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "basedpyright>=1.40.1",
+    "prek>=0.3.12",
+    "ruff>=0.15.12",
+]
+
+[tool.uv]
+package = true
+
+[tool.pyright]
+pythonVersion = "3.13"
+typeCheckingMode = "strict"
+include = ["src", "tests", "scripts", "bundle", "installer"]
+exclude = ["**/__pycache__", "**/node_modules", "**/.*", ".venv", "build", "dist"]
+
+[tool.ruff]
+line-length = 79
+
+[tool.ruff.lint]
+extend-select = ["E501", "I"]
+extend-ignore = ["PIE807", "UP046"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+docstring-code-format = true
+
+[build-system]
+requires = ["uv_build>=0.12.18,<0.13.0"]
+build-backend = "uv_build"
