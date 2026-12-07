@@ -3,7 +3,7 @@
 from collections.abc import Iterable
 from typing import Any, Protocol
 
-from .progress import ProgressBarBase
+from .progress import AsyncProgressBarBase, ProgressBarBase
 from .settings import MessageType
 
 
@@ -102,4 +102,4 @@ class AsyncInteractionManagerBase(Protocol):
         *,
         total: int | None = None,
         description: str | None = None,
-    ) -> ProgressBarBase: ...
+    ) -> AsyncProgressBarBase: ...
