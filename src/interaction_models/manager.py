@@ -30,11 +30,11 @@ class InteractionManagerBase(Protocol):
     ) -> str: ...
 
     @classmethod
-    def choice[Option: object](
+    def choice[Option](
         cls,
-        options: list[Option],
+        options: dict[str, Option],
         *,
-        default: Option | None = None,
+        default: tuple[str, Option] | None = None,
         title: str | None = None,
         message: str | None = None,
     ) -> Option: ...
@@ -79,13 +79,13 @@ class AsyncInteractionManagerBase(Protocol):
     ) -> str: ...
 
     @classmethod
-    async def choice[Option: object](
+    async def choice[Option](
         cls,
-        options: list[Option],
+        options: dict[str, Option],
         *,
+        default: Option | None = None,
         title: str | None = None,
         message: str | None = None,
-        default: Option | None = None,
     ) -> Option: ...
 
     @classmethod
