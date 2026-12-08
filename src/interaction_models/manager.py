@@ -22,11 +22,11 @@ class InteractionManagerBase(Protocol):
     @classmethod
     def input(
         cls,
-        prompt: str | None = None,
+        message: str | None = None,
         *,
         choices: list[str] | None = None,
         default: str | None = None,
-        password: bool = False,
+        is_password: bool = False,
     ) -> str: ...
 
     @classmethod
@@ -36,13 +36,13 @@ class InteractionManagerBase(Protocol):
         *,
         default: Option | None = None,
         title: str | None = None,
-        prompt: str | None = None,
+        message: str | None = None,
     ) -> Option: ...
 
     @classmethod
     def confirm(
         cls,
-        prompt: str | None = None,
+        message: str | None = None,
         default: bool | None = None,
     ) -> bool: ...
 
@@ -71,11 +71,11 @@ class AsyncInteractionManagerBase(Protocol):
     @classmethod
     async def input(
         cls,
-        prompt: str | None = None,
+        message: str | None = None,
         *,
         choices: list[str] | None = None,
         default: str | None = None,
-        password: bool = False,
+        is_password: bool = False,
     ) -> str: ...
 
     @classmethod
@@ -83,15 +83,16 @@ class AsyncInteractionManagerBase(Protocol):
         cls,
         options: list[Option],
         *,
-        default: Option | None = None,
         title: str | None = None,
-        prompt: str | None = None,
+        message: str | None = None,
+        default: Option | None = None,
     ) -> Option: ...
 
     @classmethod
     async def confirm(
         cls,
-        prompt: str | None = None,
+        message: str | None = None,
+        *,
         default: bool | None = None,
     ) -> bool: ...
 
