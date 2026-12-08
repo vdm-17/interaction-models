@@ -1,6 +1,6 @@
 """Manager."""
 
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 from typing import Any, Protocol
 
 from .progress import AsyncProgressBarBase, ProgressBarBase
@@ -27,17 +27,17 @@ class InteractionManagerBase(Protocol):
         choices: list[str] | None = None,
         default: str | None = None,
         is_password: bool = False,
+        validator: Callable[[str], str],
     ) -> str: ...
 
     @classmethod
-    def choice[Option](
+    def select[Value](
         cls,
-        options: dict[str, Option],
-        *,
-        default: tuple[str, Option] | None = None,
+        *options: Value | tuple[Value, str],
+        default: Value | None = None,
         title: str | None = None,
         message: str | None = None,
-    ) -> Option: ...
+    ) -> Value: ...
 
     @classmethod
     def confirm(
@@ -73,26 +73,25 @@ class AsyncInteractionManagerBase(Protocol):
         cls,
         message: str | None = None,
         *,
-        default: str | None = None,
         choices: list[str] | None = None,
+        default: str | None = None,
         is_password: bool = False,
+        validator: Callable[[str], str],
     ) -> str: ...
 
     @classmethod
-    async def choice[Option](
+    async def select[Value](
         cls,
-        options: dict[str, Option],
-        *,
-        default: tuple[str, Option] | None = None,
+        *options: Value | tuple[Value, str],
+        default: Value | None = None,
         title: str | None = None,
         message: str | None = None,
-    ) -> Option: ...
+    ) -> Value: ...
 
     @classmethod
     async def confirm(
         cls,
         message: str | None = None,
-        *,
         default: bool | None = None,
     ) -> bool: ...
 
