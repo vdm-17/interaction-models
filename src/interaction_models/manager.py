@@ -73,8 +73,8 @@ class AsyncInteractionManagerBase(Protocol):
         cls,
         message: str | None = None,
         *,
-        choices: list[str] | None = None,
         default: str | None = None,
+        choices: list[str] | None = None,
         is_password: bool = False,
     ) -> str: ...
 
@@ -83,7 +83,7 @@ class AsyncInteractionManagerBase(Protocol):
         cls,
         options: dict[str, Option],
         *,
-        default: Option | None = None,
+        default: tuple[str, Option] | None = None,
         title: str | None = None,
         message: str | None = None,
     ) -> Option: ...
