@@ -1,6 +1,6 @@
 """Manager."""
 
-from collections.abc import Callable, Iterable
+from collections.abc import AsyncIterable, Callable, Iterable, Sequence
 from typing import Any, Protocol
 
 from .progress import AsyncProgressBarBase, ProgressBarBase
@@ -16,7 +16,8 @@ class InteractionManagerBase(Protocol):
         message: object = None,
         message_type: MessageType = MessageType.DEFAULT,
         *,
-        end: str | None = None,
+        prefix: str | None = None,
+        suffix: str | None = None,
     ) -> None: ...
 
     @classmethod
@@ -27,32 +28,43 @@ class InteractionManagerBase(Protocol):
         choices: list[str] | None = None,
         default: str | None = None,
         is_password: bool = False,
-        validator: Callable[[str], str],
+        validator: Callable[[str], bool],
+        completer: Callable[[str], str],
+        prefix: str | None = None,
+        suffix: str | None = None,
     ) -> str: ...
 
     @classmethod
     def select[Value](
         cls,
-        *options: Value | tuple[Value, str],
+        options: Sequence[tuple[Value, str]],
+        *,
         default: Value | None = None,
         title: str | None = None,
         message: str | None = None,
+        prefix: str | None,
+        suffix: str | None,
     ) -> Value: ...
 
     @classmethod
     def confirm(
         cls,
         message: str | None = None,
+        *,
         default: bool | None = None,
+        prefix: str | None = None,
+        suffix: str | None = None,
     ) -> bool: ...
 
     @classmethod
     def create_progress_bar(
         cls,
-        items: Iterable[Any] | None = None,
+        items: Iterable[Any],
         *,
         total: int | None = None,
         description: str | None = None,
+        prefix: str | None = None,
+        suffix: str | None = None,
     ) -> ProgressBarBase: ...
 
 
@@ -65,7 +77,8 @@ class AsyncInteractionManagerBase(Protocol):
         message: object = None,
         message_type: MessageType = MessageType.DEFAULT,
         *,
-        end: str | None = None,
+        prefix: str | None = None,
+        suffix: str | None = None,
     ) -> None: ...
 
     @classmethod
@@ -77,29 +90,40 @@ class AsyncInteractionManagerBase(Protocol):
         default: str | None = None,
         is_password: bool = False,
         validator: Callable[[str], str],
+        completer: Callable[[str], str],
+        prefix: str | None = None,
+        suffix: str | None = None,
     ) -> str: ...
 
     @classmethod
     async def select[Value](
         cls,
-        *options: tuple[Value, str],
+        options: Sequence[tuple[Value, str]],
+        *,
         default: Value | None = None,
         title: str | None = None,
         message: str | None = None,
+        prefix: str | None,
+        suffix: str | None,
     ) -> Value: ...
 
     @classmethod
     async def confirm(
         cls,
         message: str | None = None,
+        *,
         default: bool | None = None,
+        prefix: str | None = None,
+        suffix: str | None = None,
     ) -> bool: ...
 
     @classmethod
     async def create_progress_bar(
         cls,
-        items: Iterable[Any] | None = None,
+        items: AsyncIterable[Any],
         *,
         total: int | None = None,
         description: str | None = None,
+        prefix: str | None = None,
+        suffix: str | None = None,
     ) -> AsyncProgressBarBase: ...

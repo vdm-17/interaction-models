@@ -1,6 +1,6 @@
 """Progress."""
 
-from collections.abc import Iterable
+from collections.abc import AsyncIterable, Iterable
 from typing import Any, Protocol, Self
 
 
@@ -13,6 +13,8 @@ class ProgressBarBase(Protocol):
         *,
         total: int | None = None,
         description: str | None = None,
+        prefix: str | None = None,
+        suffix: str | None = None,
     ) -> Self: ...
 
     def __iter__(self) -> Self: ...
@@ -27,10 +29,12 @@ class AsyncProgressBarBase(Protocol):
 
     @classmethod
     async def create(cls, 
-        items: Iterable[Any] | None = None,
+        items: AsyncIterable[Any] | None = None,
         *,
         total: int | None = None,
         description: str | None = None,
+        prefix: str | None = None,
+        suffix: str | None = None,
     ) -> Self: ...
 
     async def __aiter__(self) -> Self: ...
