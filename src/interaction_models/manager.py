@@ -74,7 +74,7 @@ class AsyncInteractionManagerBase(Protocol):
     @classmethod
     async def print(
         cls,
-        message: object = None,
+        message: str | None = None,
         message_type: MessageType = MessageType.DEFAULT,
         *,
         prefix: str | None = None,
