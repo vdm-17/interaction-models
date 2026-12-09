@@ -82,7 +82,7 @@ class AsyncInteractionManagerBase(Protocol):
     @classmethod
     async def select[Value](
         cls,
-        *options: Value | tuple[Value, str],
+        *options: tuple[Value, str],
         default: Value | None = None,
         title: str | None = None,
         message: str | None = None,
