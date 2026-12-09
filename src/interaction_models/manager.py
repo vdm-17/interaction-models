@@ -30,8 +30,10 @@ class InteractionManagerBase(Protocol):
         is_password: bool = False,
         validator: Callable[[str], bool],
         completer: Callable[[str], str],
-        prefix: str | None = None,
-        suffix: str | None = None,
+        message_prefix: str | None = None,
+        message_suffix: str | None = None,
+        prefix: str | None,
+        suffix: str | None,
     ) -> str: ...
 
     @classmethod
@@ -42,6 +44,8 @@ class InteractionManagerBase(Protocol):
         default: Value | None = None,
         title: str | None = None,
         message: str | None = None,
+        message_prefix: str | None = None,
+        message_suffix: str | None = None,
         prefix: str | None,
         suffix: str | None,
     ) -> Value: ...
@@ -52,6 +56,8 @@ class InteractionManagerBase(Protocol):
         message: str | None = None,
         *,
         default: bool | None = None,
+        message_prefix: str | None = None,
+        message_suffix: str | None = None,
         prefix: str | None = None,
         suffix: str | None = None,
     ) -> bool: ...
@@ -89,10 +95,12 @@ class AsyncInteractionManagerBase(Protocol):
         choices: list[str] | None = None,
         default: str | None = None,
         is_password: bool = False,
-        validator: Callable[[str], str],
+        validator: Callable[[str], bool],
         completer: Callable[[str], str],
-        prefix: str | None = None,
-        suffix: str | None = None,
+        message_prefix: str | None = None,
+        message_suffix: str | None = None,
+        prefix: str | None,
+        suffix: str | None,
     ) -> str: ...
 
     @classmethod
@@ -103,6 +111,8 @@ class AsyncInteractionManagerBase(Protocol):
         default: Value | None = None,
         title: str | None = None,
         message: str | None = None,
+        message_prefix: str | None = None,
+        message_suffix: str | None = None,
         prefix: str | None,
         suffix: str | None,
     ) -> Value: ...
@@ -113,6 +123,8 @@ class AsyncInteractionManagerBase(Protocol):
         message: str | None = None,
         *,
         default: bool | None = None,
+        message_prefix: str | None = None,
+        message_suffix: str | None = None,
         prefix: str | None = None,
         suffix: str | None = None,
     ) -> bool: ...
