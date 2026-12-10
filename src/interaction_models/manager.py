@@ -21,7 +21,7 @@ class InteractionManagerBase(Protocol):
     ) -> None: ...
 
     @classmethod
-    def input[Value](
+    def input[Value = str](
         cls,
         message: str | None = None,
         *,
@@ -88,7 +88,7 @@ class AsyncInteractionManagerBase(Protocol):
     ) -> None: ...
 
     @classmethod
-    async def input[Value](
+    async def input[Value = str](
         cls,
         message: str | None = None,
         *,
