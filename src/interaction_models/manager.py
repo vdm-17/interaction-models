@@ -21,20 +21,20 @@ class InteractionManagerBase(Protocol):
     ) -> None: ...
 
     @classmethod
-    def input(
+    def input[Value](
         cls,
         message: str | None = None,
         *,
         choices: list[str] | None = None,
         default: str | None = None,
         is_password: bool = False,
-        validator: Callable[[str], str],
+        validator: Callable[[str], Value],
         completer: Callable[[str], str],
         message_prefix: str | None = None,
         message_suffix: str | None = None,
         prefix: str | None,
         suffix: str | None,
-    ) -> str: ...
+    ) -> Value: ...
 
     @classmethod
     def select[Value](
@@ -88,20 +88,20 @@ class AsyncInteractionManagerBase(Protocol):
     ) -> None: ...
 
     @classmethod
-    async def input(
+    async def input[Value](
         cls,
         message: str | None = None,
         *,
         choices: list[str] | None = None,
         default: str | None = None,
         is_password: bool = False,
-        validator: Callable[[str], str],
+        validator: Callable[[str], Value],
         completer: Callable[[str], str],
         message_prefix: str | None = None,
         message_suffix: str | None = None,
         prefix: str | None,
         suffix: str | None,
-    ) -> str: ...
+    ) -> Value: ...
 
     @classmethod
     async def select[Value](
