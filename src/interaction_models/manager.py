@@ -65,7 +65,7 @@ class InteractionManagerBase(Protocol):
     @classmethod
     def create_progress_bar(
         cls,
-        items: Iterable[Any],
+        items: Iterable[Any] | None = None,
         *,
         total: int | None = None,
         description: str | None = None,
@@ -132,7 +132,7 @@ class AsyncInteractionManagerBase(Protocol):
     @classmethod
     async def create_progress_bar(
         cls,
-        items: AsyncIterable[Any],
+        items: AsyncIterable[Any] | None = None,
         *,
         total: int | None = None,
         description: str | None = None,
