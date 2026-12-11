@@ -42,7 +42,6 @@ class InteractionManagerBase(Protocol):
         options: Sequence[tuple[Value, str]],
         *,
         default: Value | None = None,
-        title: str | None = None,
         message: str | None = None,
         message_prefix: str | None = None,
         message_suffix: str | None = None,
