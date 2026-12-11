@@ -46,8 +46,8 @@ class InteractionManagerBase(Protocol):
         message: str | None = None,
         message_prefix: str | None = None,
         message_suffix: str | None = None,
-        prefix: str | None,
-        suffix: str | None,
+        prefix: str | None = None,
+        suffix: str | None = None,
         **kwargs: Any,
     ) -> Value: ...
 
@@ -101,8 +101,8 @@ class AsyncInteractionManagerBase(Protocol):
         validator: Callable[[str], Value],
         message_prefix: str | None = None,
         message_suffix: str | None = None,
-        prefix: str | None,
-        suffix: str | None,
+        prefix: str | None = None,
+        suffix: str | None = None,
         **kwargs: Any,
     ) -> Value: ...
 
@@ -115,8 +115,8 @@ class AsyncInteractionManagerBase(Protocol):
         message: str | None = None,
         message_prefix: str | None = None,
         message_suffix: str | None = None,
-        prefix: str | None,
-        suffix: str | None,
+        prefix: str | None = None,
+        suffix: str | None = None,
         **kwargs: Any,
     ) -> Value: ...
 
