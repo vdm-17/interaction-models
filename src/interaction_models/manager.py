@@ -96,7 +96,6 @@ class AsyncInteractionManagerBase(Protocol):
         cls,
         message: str | None = None,
         *,
-        choices: list[str] | None = None,
         default: str | None = None,
         is_password: bool = False,
         validator: Callable[[str], Value],
