@@ -22,13 +22,13 @@ class InteractionManagerBase(Protocol):
     ) -> None: ...
 
     @classmethod
-    def input[Value = str](
+    def input[Value](
         cls,
         message: str | None = None,
         *,
         default: str | None = None,
         is_password: bool = False,
-        validator: Callable[[str], Value],
+        validator: Callable[[str], Value] = lambda v: v,
         message_prefix: str | None = None,
         message_suffix: str | None = None,
         prefix: str | None,
@@ -92,13 +92,13 @@ class AsyncInteractionManagerBase(Protocol):
     ) -> None: ...
 
     @classmethod
-    async def input[Value = str](
+    async def input[Value](
         cls,
         message: str | None = None,
         *,
         default: Value | None = None,
         is_password: bool = False,
-        validator: Callable[[str], Value],
+        validator: Callable[[str], Value] = lambda v: v,
         message_prefix: str | None = None,
         message_suffix: str | None = None,
         prefix: str | None = None,
