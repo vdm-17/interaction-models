@@ -18,6 +18,7 @@ class InteractionManagerBase(Protocol):
         *,
         prefix: str | None = None,
         suffix: str | None = None,
+        **kwargs: Any,
     ) -> None: ...
 
     @classmethod
@@ -25,15 +26,14 @@ class InteractionManagerBase(Protocol):
         cls,
         message: str | None = None,
         *,
-        choices: list[str] | None = None,
         default: str | None = None,
         is_password: bool = False,
         validator: Callable[[str], Value],
-        completer: Callable[[str], str],
         message_prefix: str | None = None,
         message_suffix: str | None = None,
         prefix: str | None,
         suffix: str | None,
+        **kwargs: Any,
     ) -> Value: ...
 
     @classmethod
@@ -48,6 +48,7 @@ class InteractionManagerBase(Protocol):
         message_suffix: str | None = None,
         prefix: str | None,
         suffix: str | None,
+        **kwargs: Any,
     ) -> Value: ...
 
     @classmethod
@@ -60,6 +61,7 @@ class InteractionManagerBase(Protocol):
         message_suffix: str | None = None,
         prefix: str | None = None,
         suffix: str | None = None,
+        **kwargs: Any,
     ) -> bool: ...
 
     @classmethod
@@ -71,6 +73,7 @@ class InteractionManagerBase(Protocol):
         description: str | None = None,
         prefix: str | None = None,
         suffix: str | None = None,
+        **kwargs: Any,
     ) -> ProgressBarBase: ...
 
 
@@ -85,6 +88,7 @@ class AsyncInteractionManagerBase(Protocol):
         *,
         prefix: str | None = None,
         suffix: str | None = None,
+        **kwargs: Any,
     ) -> None: ...
 
     @classmethod
@@ -96,11 +100,11 @@ class AsyncInteractionManagerBase(Protocol):
         default: str | None = None,
         is_password: bool = False,
         validator: Callable[[str], Value],
-        completer: Callable[[str], str],
         message_prefix: str | None = None,
         message_suffix: str | None = None,
         prefix: str | None,
         suffix: str | None,
+        **kwargs: Any,
     ) -> Value: ...
 
     @classmethod
@@ -109,12 +113,12 @@ class AsyncInteractionManagerBase(Protocol):
         options: Sequence[tuple[Value, str]],
         *,
         default: Value | None = None,
-        title: str | None = None,
         message: str | None = None,
         message_prefix: str | None = None,
         message_suffix: str | None = None,
         prefix: str | None,
         suffix: str | None,
+        **kwargs: Any,
     ) -> Value: ...
 
     @classmethod
@@ -127,6 +131,7 @@ class AsyncInteractionManagerBase(Protocol):
         message_suffix: str | None = None,
         prefix: str | None = None,
         suffix: str | None = None,
+        **kwargs: Any,
     ) -> bool: ...
 
     @classmethod
@@ -138,4 +143,5 @@ class AsyncInteractionManagerBase(Protocol):
         description: str | None = None,
         prefix: str | None = None,
         suffix: str | None = None,
+        **kwargs: Any,
     ) -> AsyncProgressBarBase: ...
