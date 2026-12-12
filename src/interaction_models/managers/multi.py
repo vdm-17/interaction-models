@@ -38,7 +38,7 @@ class MultiInteractionManagerBase(Protocol):
         cls,
         message: str | None = None,
         *,
-        default: str | None = None,
+        default: Value | None = None,
         is_password: bool = False,
         validator: Callable[[str], Value] = lambda v: v,
         message_prefix: str | None = None,
