@@ -1,6 +1,12 @@
 """Multi manager."""
 
-from collections.abc import AsyncIterable, Callable, Iterable, Sequence
+from collections.abc import (
+    AsyncIterable,
+    Callable,
+    Coroutine,
+    Iterable,
+    Sequence,
+)
 from typing import Any, Protocol
 
 from interaction_models.progress.asynchronous import AsyncProgressBarBase
@@ -55,7 +61,9 @@ class MultiInteractionManagerBase(Protocol):
         *,
         default: Value | None = None,
         is_password: bool = False,
-        validator: Callable[[str], Value] = lambda v: v,
+        validator: Callable[
+            [str], Value | Coroutine[Any, Any, Value]
+        ] = lambda v: v,
         message_prefix: str | None = None,
         message_suffix: str | None = None,
         prefix: str | None = None,
