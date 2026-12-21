@@ -1,6 +1,6 @@
 """Asynchronous manager."""
 
-from collections.abc import AsyncIterable, Callable, Coroutine, Sequence
+from collections.abc import AsyncIterable, Awaitable, Callable, Sequence
 from typing import Any, Protocol
 
 from interaction_models.progress.asynchronous import AsyncProgressBarBase
@@ -28,9 +28,9 @@ class AsyncInteractionManagerBase(Protocol):
         *,
         default: Value | None = None,
         is_password: bool = False,
-        validator: Callable[
-            [str], Value | Coroutine[Any, Any, Value]
-        ] = lambda v: v,
+        validator: (
+            Callable[[str], Value] | Callable[[str], Awaitable[Value]]
+        ) = lambda v: v,
         message_prefix: str | None = None,
         message_suffix: str | None = None,
         prefix: str | None = None,

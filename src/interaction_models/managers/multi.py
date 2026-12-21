@@ -2,8 +2,8 @@
 
 from collections.abc import (
     AsyncIterable,
+    Awaitable,
     Callable,
-    Coroutine,
     Iterable,
     Sequence,
 )
@@ -61,9 +61,9 @@ class MultiInteractionManagerBase(Protocol):
         *,
         default: Value | None = None,
         is_password: bool = False,
-        validator: Callable[
-            [str], Value | Coroutine[Any, Any, Value]
-        ] = lambda v: v,
+        validator: (
+            Callable[[str], Value] | Callable[[str], Awaitable[Value]]
+        ) = lambda v: v,
         message_prefix: str | None = None,
         message_suffix: str | None = None,
         prefix: str | None = None,
