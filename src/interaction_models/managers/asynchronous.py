@@ -16,6 +16,8 @@ class AsyncInteractionManagerBase(Protocol):
         message: str | None = None,
         message_type: MessageType = MessageType.DEFAULT,
         *,
+        message_prefix: str | None = None,
+        message_suffix: str | None = None,
         prefix: str | None = None,
         suffix: str | None = None,
         **kwargs: Any,
