@@ -31,7 +31,7 @@ class AsyncInteractionManagerBase(Protocol):
         default: Value | None = None,
         is_password: bool = False,
         validator: (
-            Callable[[str], Value] | Callable[[str], Awaitable[Value]]
+            Callable[[str], Value | Awaitable[Value]]
         ) = lambda v: v,
         message_prefix: str | None = None,
         message_suffix: str | None = None,
