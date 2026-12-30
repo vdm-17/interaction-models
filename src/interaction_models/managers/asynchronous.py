@@ -28,7 +28,7 @@ class AsyncInteractionManagerBase(Protocol):
         cls,
         message: str | None = None,
         *,
-        default: Value | None = None,
+        default: str | None = None,
         is_password: bool = False,
         validator: (
             Callable[[str], Value | Awaitable[Value]]
